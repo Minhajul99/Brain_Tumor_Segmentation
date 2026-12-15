@@ -16,7 +16,7 @@ The dataset is hosted on the **Synapse platform** by the CBICA (Center for Biome
 2. Navigate to the BraTS 2021 challenge page linked above.
 3. Accept the data use agreement / terms of use.
 4. Download the **Training Data** archive (`BraTS2021_Training_Data.tar`).
-5. Extract the archive into the `data/` directory of this project.
+5. Extract the subject folders into `data/brats2021/` in this project.
 
 ## Dataset Structure
 
@@ -24,7 +24,7 @@ After extraction, the data should be organized as follows:
 
 ```
 data/
-└── BraTS2021_Training_Data/
+└── brats2021/
     ├── BraTS2021_00000/
     │   ├── BraTS2021_00000_t1.nii.gz        # T1-weighted MRI
     │   ├── BraTS2021_00000_t1ce.nii.gz      # T1 contrast-enhanced MRI
@@ -65,8 +65,8 @@ The ground truth masks (`_seg.nii.gz`) contain the following voxel-level labels:
 Before training, apply the following preprocessing steps (as described in our project methodology):
 
 1. **Z-score normalization** — Normalize each patient's volume independently per modality to zero mean and unit variance.
-2. **Patching** — Extract 128 × 128 × 128 patches from the full 240 × 240 × 155 volumes to fit GPU memory.
-3. **Augmentation** — Apply random 3D rotations and flips during training.
+2. **Patching** — Extract 128 × 128 × 128 patches (96 × 96 × 96 for Swin UNETR) from the full 240 × 240 × 155 volumes to fit GPU memory.
+3. **Augmentation** — Apply random 90° rotations, flips, and intensity scaling and shifting during training.
 
 ## Citation
 
